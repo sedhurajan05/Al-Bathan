@@ -1,107 +1,289 @@
-/* ==============================================
-   AL-BATAHAN — Scroll Animations & Counters
-   Uses IntersectionObserver API
-   ============================================== */
-(function () {
-    'use strict';
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About Us | Al-Batahan Contracting - Riyadh, Saudi Arabia.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://albatahan.com/about/">
+    <meta property="og:title" content="About Us | Al-Batahan Contracting">
+    <meta property="og:url" content="https://albatahan.com/about/">
+        <title>About Us | Al-Batahan Contracting</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Poppins:wght@300;400;600;700&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        <link rel="stylesheet" href="../css/style.css">
+        <link rel="stylesheet" href="../css/rtl.css">
+        <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%231B4D3E'/><text y='.85em' font-size='65' x='18' fill='%23C9A227'>&#x628;</text></svg>">
+    <style>
+        .page-loader{position:fixed;inset:0;background:#1B4D3E;display:flex;align-items:center;justify-content:center;z-index:99999;transition:opacity .7s ease,visibility .7s ease}
+        .page-loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+        .loader-inner{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+        .loader-symbol-wrap{position:relative;width:72px;height:72px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+        .loader-ring{position:absolute;inset:0;border:2px solid rgba(201,162,39,.18);border-top-color:#C9A227;border-radius:50%;animation:lSpin 1s linear infinite}
+        .loader-symbol{width:52px;height:52px;background:#C9A227;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:#fff;font-family:'Tajawal',sans-serif;animation:lPulse 2s ease-in-out infinite}
+        @keyframes lSpin{to{transform:rotate(360deg)}}
+        @keyframes lPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(201,162,39,0)}50%{transform:scale(1.07);box-shadow:0 0 18px 4px rgba(201,162,39,.25)}}
+        .loader-brand{display:block;font-family:'Poppins',sans-serif;font-size:1.05rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:#fff}
+        .loader-tagline{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.45);font-family:'Poppins',sans-serif;margin:0}
+        .loader-bar{width:160px;height:2px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;margin-top:8px}
+        .loader-progress{height:100%;width:0%;background:linear-gradient(90deg,#C9A227,#E8C55A,#C9A227);border-radius:2px;animation:lFill 1.9s ease forwards}
+        @keyframes lFill{0%{width:0%}40%{width:55%}80%{width:88%}100%{width:100%}}
+    </style>
 
-    /* ---- Animated Counter ---- */
-    function animateCounter(el, target, duration) {
-        var start = 0;
-        var startTime = null;
+   </head>
+    <body>
+        <!-- PAGE LOADER -->
+        <div id="pageLoader" class="page-loader">
+            <div class="loader-inner">
+                <img src="../images/logo/Logo-2.png" alt="Al-Batahan" class="loader-logo-img">
+                <span class="loader-brand">AL-BATAHAN</span>
+                <p class="loader-tagline">Contracting Establishment</p>
+                <div class="loader-bar"><div class="loader-progress"></div></div>
+            </div>
+        </div>
+        <nav class="navbar">
+            <div class="container">
+                <a href="../index.html" class="nav-logo">
+                    <img src="../images/logo/Logo-2.png" alt="Al-Batahan Contracting" class="nav-logo-img">
+                </a>
+                <div class="nav-links">
+                    <a href="../index.html" data-en="Home" data-ar="&#x627;&#x644;&#x631;&#x626;&#x64A;&#x633;&#x64A;&#x629;">Home</a>
+                    <a href="../about/index.html" class="active" data-en="About" data-ar="&#x645;&#x646; &#x646;&#x62D;&#x646;">About</a>
+                    <a href="../services/index.html" data-en="Services" data-ar="&#x62E;&#x62F;&#x645;&#x627;&#x62A;&#x646;&#x627;">Services</a>
+                    <a href="../projects/index.html" data-en="Projects" data-ar="&#x645;&#x634;&#x627;&#x631;&#x64A;&#x639;&#x646;&#x627;">Projects</a>
+                    <a href="../contact/index.html" data-en="Contact" data-ar="&#x62A;&#x648;&#x627;&#x635;&#x644; &#x645;&#x639;&#x646;&#x627;">Contact</a>
+               </div>
+                <div class="nav-right">
+                    <div class="lang-dropdown" id="langDropdown">
+                    <button class="lang-dropdown-trigger" id="langTrigger" aria-expanded="false" aria-haspopup="listbox">
+                        <i class="fas fa-globe lang-globe"></i>
+                        <span id="langCurrentLabel">EN</span>
+                        <i class="fas fa-chevron-down lang-chevron"></i>
+                    </button>
+                    <ul class="lang-menu" id="langMenu" role="listbox">
+                        <li class="lang-option active" data-lang="en" role="option">
+                            <div class="lang-opt-icon">EN</div>
+                            <span class="lang-opt-name">English</span>
+                            <span class="lang-opt-code">EN</span>
+                        </li>
+                        <li class="lang-option" data-lang="ar" role="option">
+                            <div class="lang-opt-icon">AR</div>
+                            <span class="lang-opt-name">&#x627;&#x644;&#x639;&#x631;&#x628;&#x64A;&#x629;</span>
+                            <span class="lang-opt-code">AR</span>
+                        </li>
+                    </ul>
+                </div>
+                    <button class="hamburger" id="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span></button>
+               </div>
+           </div>
+       </nav>
+        <div class="mobile-menu" id="mobileMenu">
+            <button class="mobile-close" id="mobileClose">
+                <i class="fas fa-times"></i></button>
+            <a href="../index.html" data-en="Home" data-ar="&#x627;&#x644;&#x631;&#x626;&#x64A;&#x633;&#x64A;&#x629;">Home</a>
+            <a href="../about/index.html" class="active" data-en="About" data-ar="&#x645;&#x646; &#x646;&#x62D;&#x646;">About</a>
+            <a href="../services/index.html" data-en="Services" data-ar="&#x62E;&#x62F;&#x645;&#x627;&#x62A;&#x646;&#x627;">Services</a>
+            <a href="../projects/index.html" data-en="Projects" data-ar="&#x645;&#x634;&#x627;&#x631;&#x64A;&#x639;&#x646;&#x627;">Projects</a>
+            <a href="../contact/index.html" data-en="Contact" data-ar="&#x62A;&#x648;&#x627;&#x635;&#x644; &#x645;&#x639;&#x646;&#x627;">Contact</a>
+            <div class="menu-cta">
+                <a href="../contact/index.html" class="btn btn-primary" data-en="Get a Quote" data-ar="&#x627;&#x62D;&#x635;&#x644; &#x639;&#x644;&#x649; &#x639;&#x631;&#x636;">Get a Quote</a>
+           </div>
+       </div>
+        <section class="page-hero">
+            <h1 data-en="About Us" data-ar="&#x645;&#x646; &#x646;&#x62D;&#x646;">About Us</h1>
+            <p class="subtitle" data-en="Our story, vision and commitment to excellence" data-ar="&#x642;&#x635;&#x62A;&#x646;&#x627; &#x648;&#x631;&#x624;&#x64A;&#x62A;&#x646;&#x627; &#x648;&#x627;&#x644;&#x62A;&#x632;&#x627;&#x645;&#x646;&#x627; &#x628;&#x627;&#x644;&#x62A;&#x645;&#x64A;&#x632;">Our story, vision and commitment to excellence</p>
+            <div class="breadcrumb">
+                <a href="../index.html" data-en="Home" data-ar="&#x627;&#x644;&#x631;&#x626;&#x64A;&#x633;&#x64A;&#x629;">Home</a>
+                <span class="sep">
+                    <i class="fas fa-chevron-right"></i></span>
+                <span data-en="About Us" data-ar="&#x645;&#x646; &#x646;&#x62D;&#x646;">About Us</span>
+           </div>
+       </section>
+        <section class="overview-section">
+            <div class="container">
+                <h2 class="section-title" data-en="Company Overview" data-ar="&#x646;&#x628;&#x630;&#x629; &#x639;&#x646; &#x627;&#x644;&#x634;&#x631;&#x643;&#x629;">Company Overview</h2>
+                <p data-en="Al-Batahan Contracting Establishment is a registered Saudi contracting company headquartered in Riyadh, Kingdom of Saudi Arabia. Founded with a commitment to excellence, we specialise in delivering high-quality construction, civil engineering, and infrastructure projects across the Kingdom." data-ar="&#x645;&#x624;&#x633;&#x633;&#x629; &#x627;&#x644;&#x628;&#x637;&#x62D;&#x627;&#x646; &#x644;&#x644;&#x645;&#x642;&#x627;&#x648;&#x644;&#x627;&#x62A; &#x647;&#x64A; &#x634;&#x631;&#x643;&#x629; &#x645;&#x642;&#x627;&#x648;&#x644;&#x627;&#x62A; &#x633;&#x639;&#x648;&#x62F;&#x64A;&#x629; &#x645;&#x633;&#x62C;&#x644;&#x629;&#x60C; &#x64A;&#x642;&#x639; &#x645;&#x642;&#x631;&#x647;&#x627; &#x627;&#x644;&#x631;&#x626;&#x64A;&#x633;&#x64A; &#x641;&#x64A; &#x627;&#x644;&#x631;&#x64A;&#x627;&#x636;&#x60C; &#x627;&#x644;&#x645;&#x645;&#x644;&#x643;&#x629; &#x627;&#x644;&#x639;&#x631;&#x628;&#x64A;&#x629; &#x627;&#x644;&#x633;&#x639;&#x648;&#x62F;&#x64A;&#x629;.">Al-Batahan Contracting Establishment is a registered Saudi contracting company headquartered in Riyadh, Kingdom of Saudi Arabia. Founded with a commitment to excellence, we specialise in delivering high-quality construction, civil engineering, and infrastructure projects across the Kingdom.</p>
+                <p data-en="Our work is guided by the highest professional standards, adherence to safety protocols, and a deep understanding of the Saudi construction landscape. Every project we take on is treated with care, precision and dedication." data-ar="&#x64A;&#x633;&#x62A;&#x631;&#x634;&#x62F; &#x639;&#x645;&#x644;&#x646;&#x627; &#x628;&#x623;&#x639;&#x644;&#x649; &#x627;&#x644;&#x645;&#x639;&#x627;&#x64A;&#x64A;&#x631; &#x627;&#x644;&#x645;&#x647;&#x646;&#x64A;&#x629; &#x648;&#x627;&#x644;&#x627;&#x644;&#x62A;&#x632;&#x627;&#x645; &#x628;&#x628;&#x631;&#x648;&#x62A;&#x648;&#x643;&#x648;&#x644;&#x627;&#x62A; &#x627;&#x644;&#x633;&#x644;&#x627;&#x645;&#x629; &#x648;&#x627;&#x644;&#x641;&#x647;&#x645; &#x627;&#x644;&#x639;&#x645;&#x64A;&#x642; &#x644;&#x644;&#x645;&#x634;&#x647;&#x62F; &#x627;&#x644;&#x625;&#x646;&#x634;&#x627;&#x626;&#x64A; &#x627;&#x644;&#x633;&#x639;&#x648;&#x62F;&#x64A;.">Our work is guided by the highest professional standards, adherence to safety protocols, and a deep understanding of the Saudi construction landscape.</p>
+                <p data-en="We are proud partners in the development and growth of the Kingdom, contributing to its infrastructure in alignment with Saudi Vision 2030." data-ar="&#x646;&#x62D;&#x646; &#x634;&#x631;&#x643;&#x627;&#x621; &#x641;&#x62E;&#x648;&#x631;&#x648;&#x646; &#x641;&#x64A; &#x62A;&#x637;&#x648;&#x64A;&#x631; &#x627;&#x644;&#x645;&#x645;&#x644;&#x643;&#x629; &#x648;&#x646;&#x645;&#x648;&#x647;&#x627;&#x60C; &#x646;&#x633;&#x627;&#x647;&#x645; &#x641;&#x64A; &#x628;&#x646;&#x64A;&#x62A;&#x647;&#x627; &#x627;&#x644;&#x62A;&#x62D;&#x62A;&#x64A;&#x629; &#x628;&#x645;&#x627; &#x64A;&#x62A;&#x648;&#x627;&#x641;&#x642; &#x645;&#x639; &#x631;&#x624;&#x64A;&#x629; &#x627;&#x644;&#x633;&#x639;&#x648;&#x62F;&#x64A;&#x629; 2030.">We are proud partners in the development and growth of the Kingdom, contributing to its infrastructure in alignment with Saudi Vision 2030.</p>
+           </div>
+       </section>
+        <section class="ceo-section">
+            <div class="container">
+                <h2 class="section-title" data-en="Owner Message" data-ar="&#x643;&#x644;&#x645;&#x629; &#x627;&#x644;&#x645;&#x627;&#x644;&#x643;">Owner Message</h2>
+                <div class="ceo-card">
+                    <div class="ceo-header">
+                        <div class="ceo-photo ceo-photo-img">
+                            <img src="../images/our photo/about.jpg" alt="Owner â€” Al-Batahan Contracting" loading="lazy">
+                        </div>
+                        <div class="ceo-info">
+                            <h3 data-en="[Owner Name]" data-ar="[&#x627;&#x633;&#x645; &#x627;&#x644;&#x645;&#x627;&#x644;&#x643;]">[Owner Name]</h3>
+                            <p class="ceo-title" data-en="Founder &amp; Owner &mdash; Al-Batahan Contracting" data-ar="&#x627;&#x644;&#x645;&#x624;&#x633;&#x633; &#x648;&#x627;&#x644;&#x645;&#x627;&#x644;&#x643; &mdash; &#x645;&#x624;&#x633;&#x633;&#x629; &#x627;&#x644;&#x628;&#x637;&#x62D;&#x627;&#x646;">Founder &amp; Owner &mdash; Al-Batahan Contracting</p>
+                       </div>
+                   </div>
+                    <div class="ceo-quote">
+                        <p data-en="At Al-Batahan Contracting Establishment, our mission is simple: to build structures that last, relationships that endure, and a legacy of excellence in the Kingdom of Saudi Arabia. Every project we undertake is a testament to our commitment to quality, safety, and timely delivery." data-ar="&#x641;&#x64A; &#x645;&#x624;&#x633;&#x633;&#x629; &#x627;&#x644;&#x628;&#x637;&#x62D;&#x627;&#x646; &#x644;&#x644;&#x645;&#x642;&#x627;&#x648;&#x644;&#x627;&#x62A;&#x60C; &#x645;&#x647;&#x645;&#x62A;&#x646;&#x627; &#x628;&#x633;&#x64A;&#x637;&#x629;: &#x628;&#x646;&#x627;&#x621; &#x647;&#x64A;&#x627;&#x643;&#x644; &#x62A;&#x62F;&#x648;&#x645;&#x60C; &#x648;&#x639;&#x644;&#x627;&#x642;&#x627;&#x62A; &#x62A;&#x633;&#x62A;&#x645;&#x631;&#x60C; &#x648;&#x625;&#x631;&#x62B; &#x645;&#x646; &#x627;&#x644;&#x62A;&#x645;&#x64A;&#x632; &#x641;&#x64A; &#x627;&#x644;&#x645;&#x645;&#x644;&#x643;&#x629; &#x627;&#x644;&#x639;&#x631;&#x628;&#x64A;&#x629; &#x627;&#x644;&#x633;&#x639;&#x648;&#x62F;&#x64A;&#x629;.">At Al-Batahan Contracting Establishment, our mission is simple: to build structures that last, relationships that endure, and a legacy of excellence in the Kingdom of Saudi Arabia.</p>
+                        <p data-en="We understand that our clients place their trust in us, and we honour that trust by going above and beyond on every assignment. We remain steadfast in our support of Saudi Vision 2030, contributing to the Kingdom transformation through world-class contracting services." data-ar="&#x646;&#x62F;&#x631;&#x643; &#x623;&#x646; &#x639;&#x645;&#x644;&#x627;&#x621;&#x646;&#x627; &#x64A;&#x636;&#x639;&#x648;&#x646; &#x62B;&#x642;&#x62A;&#x647;&#x645; &#x641;&#x64A;&#x646;&#x627;&#x60C; &#x648;&#x646;&#x643;&#x631;&#x645; &#x62A;&#x644;&#x643; &#x627;&#x644;&#x62B;&#x642;&#x629; &#x628;&#x62A;&#x62C;&#x627;&#x648;&#x632; &#x627;&#x644;&#x62A;&#x648;&#x642;&#x639;&#x627;&#x62A; &#x641;&#x64A; &#x643;&#x644; &#x645;&#x647;&#x645;&#x629;.">We understand that our clients place their trust in us, and we honour that trust by going above and beyond on every assignment.</p>
+                   </div>
+               </div>
+           </div>
+       </section>
+        <section class="vm-section">
+            <div class="container">
+                <div class="vm-grid">
+                    <div class="vm-card vision">
+                        <i class="fas fa-eye"></i>
+                        <h3 data-en="Our Vision" data-ar="&#x631;&#x624;&#x64A;&#x62A;&#x646;&#x627;">Our Vision</h3>
+                        <p data-en="To be the leading contracting establishment in Saudi Arabia, recognised for delivering projects of exceptional quality and contributing to the Kingdom Vision 2030 goals." data-ar="&#x623;&#x646; &#x646;&#x643;&#x648;&#x646; &#x627;&#x644;&#x645;&#x624;&#x633;&#x633;&#x629; &#x627;&#x644;&#x631;&#x627;&#x626;&#x62F;&#x629; &#x644;&#x644;&#x645;&#x642;&#x627;&#x648;&#x644;&#x627;&#x62A; &#x641;&#x64A; &#x627;&#x644;&#x633;&#x639;&#x648;&#x62F;&#x64A;&#x629;&#x60C; &#x645;&#x639;&#x631;&#x648;&#x641;&#x629; &#x628;&#x62A;&#x642;&#x62F;&#x64A;&#x645; &#x645;&#x634;&#x627;&#x631;&#x64A;&#x639; &#x627;&#x633;&#x62A;&#x62B;&#x646;&#x627;&#x626;&#x64A;&#x629; &#x627;&#x644;&#x62C;&#x648;&#x62F;&#x629;.">To be the leading contracting establishment in Saudi Arabia, recognised for delivering projects of exceptional quality.</p>
+                   </div>
+                    <div class="vm-card mission">
+                        <i class="fas fa-bullseye"></i>
+                        <h3 data-en="Our Mission" data-ar="&#x645;&#x647;&#x645;&#x62A;&#x646;&#x627;">Our Mission</h3>
+                        <p data-en="To deliver excellence in contracting services through skilled professionals, premium materials, and innovative solutions that meet and exceed our clients expectations." data-ar="&#x62A;&#x642;&#x62F;&#x64A;&#x645; &#x627;&#x644;&#x62A;&#x645;&#x64A;&#x632; &#x641;&#x64A; &#x62E;&#x62F;&#x645;&#x627;&#x62A; &#x627;&#x644;&#x645;&#x642;&#x627;&#x648;&#x644;&#x627;&#x62A; &#x645;&#x646; &#x62E;&#x644;&#x627;&#x644; &#x627;&#x644;&#x645;&#x62A;&#x62E;&#x635;&#x635;&#x64A;&#x646; &#x627;&#x644;&#x645;&#x647;&#x631;&#x629; &#x648;&#x627;&#x644;&#x645;&#x648;&#x627;&#x62F; &#x627;&#x644;&#x645;&#x62A;&#x645;&#x64A;&#x632;&#x629;.">To deliver excellence in contracting services through skilled professionals, premium materials, and innovative solutions.</p>
+                   </div>
+               </div>
+           </div>
+       </section>
+        <section class="values-section">
+            <div class="container">
+                <h2 class="section-title" data-en="Our Values" data-ar="&#x642;&#x64A;&#x645;&#x646;&#x627;">Our Values</h2>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <i class="fas fa-star"></i>
+                        <h4>Excellence</h4>
+                        <div class="ar-val">&#x627;&#x644;&#x62A;&#x645;&#x64A;&#x632;</div>
+                   </div>
+                    <div class="value-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Integrity</h4>
+                        <div class="ar-val">&#x627;&#x644;&#x646;&#x632;&#x627;&#x647;&#x629;</div>
+                   </div>
+                    <div class="value-card">
+                        <i class="fas fa-hard-hat"></i>
+                        <h4>Safety</h4>
+                        <div class="ar-val">&#x627;&#x644;&#x633;&#x644;&#x627;&#x645;&#x629;</div>
+                   </div>
+                    <div class="value-card">
+                        <i class="fas fa-award"></i>
+                        <h4>Quality</h4>
+                        <div class="ar-val">&#x627;&#x644;&#x62C;&#x648;&#x62F;&#x629;</div>
+                   </div>
+                    <div class="value-card">
+                        <i class="fas fa-users"></i>
+                        <h4>Teamwork</h4>
+                        <div class="ar-val">&#x627;&#x644;&#x639;&#x645;&#x644; &#x627;&#x644;&#x62C;&#x645;&#x627;&#x639;&#x64A;</div>
+                   </div>
+                    <div class="value-card">
+                        <i class="fas fa-lightbulb"></i>
+                        <h4>Innovation</h4>
+                        <div class="ar-val">&#x627;&#x644;&#x627;&#x628;&#x62A;&#x643;&#x627;&#x631;</div>
+                   </div>
+               </div>
+           </div>
+       </section>
+        <section class="cta-section">
+            <div class="container">
+                <h2 data-en="Let us Build Together" data-ar="&#x644;&#x646;&#x628;&#x646;&#x650; &#x645;&#x639;&#x64B;&#x627;">Let us Build Together</h2>
+                <p data-en="Have a project in mind? We would love to hear about it." data-ar="&#x647;&#x644; &#x644;&#x62F;&#x64A;&#x643; &#x645;&#x634;&#x631;&#x648;&#x639; &#x641;&#x64A; &#x630;&#x647;&#x646;&#x643;&#x61F; &#x64A;&#x633;&#x639;&#x62F;&#x646;&#x627; &#x633;&#x645;&#x627;&#x639; &#x62A;&#x641;&#x627;&#x635;&#x64A;&#x644;&#x647;.">Have a project in mind? We would love to hear about it.</p>
+                <div class="cta-btns">
+                    <a href="../contact/index.html" class="btn btn-primary">
+                        <span data-en="Contact Us" data-ar="&#x62A;&#x648;&#x627;&#x635;&#x644; &#x645;&#x639;&#x646;&#x627;">Contact Us</span></a>
+                    <a href="../services/index.html" class="btn btn-outline">
+                        <span data-en="Our Services" data-ar="&#x62E;&#x62F;&#x645;&#x627;&#x62A;&#x646;&#x627;">Our Services</span></a>
+               </div>
+           </div>
+       </section>
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <img src="../images/logo/Logo-2.png" alt="Al-Batahan Contracting" class="footer-logo-img">
+                        <p class="footer-tagline" data-en="Building Tomorrow Saudi Arabia Today." data-ar="&#x646;&#x628;&#x646;&#x64A; &#x633;&#x639;&#x648;&#x62F;&#x64A;&#x629; &#x627;&#x644;&#x63A;&#x62F;.">Building Tomorrow Saudi Arabia Today.</p>
+                        <div class="footer-social">
+                            <a href="#" class="social-link">
+                                <i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-x-twitter"></i></a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-whatsapp"></i></a>
+                       </div>
+                   </div>
+                    <div class="footer-col">
+                        <h4 data-en="Quick Links" data-ar="&#x631;&#x648;&#x627;&#x628;&#x637; &#x633;&#x631;&#x64A;&#x639;&#x629;">Quick Links</h4>
+                        <div class="footer-links">
+                            <a href="../index.html" data-en="Home" data-ar="&#x627;&#x644;&#x631;&#x626;&#x64A;&#x633;&#x64A;&#x629;">Home</a>
+                            <a href="../about/index.html" data-en="About Us" data-ar="&#x645;&#x646; &#x646;&#x62D;&#x646;">About Us</a>
+                            <a href="../services/index.html" data-en="Our Services" data-ar="&#x62E;&#x62F;&#x645;&#x627;&#x62A;&#x646;&#x627;">Our Services</a>
+                            <a href="../projects/index.html" data-en="Projects" data-ar="&#x645;&#x634;&#x627;&#x631;&#x64A;&#x639;&#x646;&#x627;">Projects</a>
+                            <a href="../contact/index.html" data-en="Contact Us" data-ar="&#x62A;&#x648;&#x627;&#x635;&#x644; &#x645;&#x639;&#x646;&#x627;">Contact Us</a>
+                       </div>
+                   </div>
+                    <div class="footer-col">
+                        <h4 data-en="Our Services" data-ar="&#x62E;&#x62F;&#x645;&#x627;&#x62A;&#x646;&#x627;">Our Services</h4>
+                        <div class="footer-links">
+                            <a href="../services/index.html" data-en="General Contracting" data-ar="&#x627;&#x644;&#x645;&#x642;&#x627;&#x648;&#x644;&#x627;&#x62A; &#x627;&#x644;&#x639;&#x627;&#x645;&#x629;">General Contracting</a>
+                            <a href="../services/index.html" data-en="Civil Works" data-ar="&#x627;&#x644;&#x623;&#x639;&#x645;&#x627;&#x644; &#x627;&#x644;&#x645;&#x62F;&#x646;&#x64A;&#x629;">Civil Works</a>
+                            <a href="../services/index.html" data-en="Building Construction" data-ar="&#x625;&#x646;&#x634;&#x627;&#x621; &#x627;&#x644;&#x645;&#x628;&#x627;&#x646;&#x64A;">Building Construction</a>
+                            <a href="../services/index.html" data-en="Renovation" data-ar="&#x627;&#x644;&#x62A;&#x62C;&#x62F;&#x64A;&#x62F;">Renovation</a>
+                            <a href="../services/index.html" data-en="Infrastructure" data-ar="&#x627;&#x644;&#x628;&#x646;&#x64A;&#x629; &#x627;&#x644;&#x62A;&#x62D;&#x62A;&#x64A;&#x629;">Infrastructure</a>
+                       </div>
+                   </div>
+                    <div class="footer-col">
+                        <h4 data-en="Contact Info" data-ar="&#x645;&#x639;&#x644;&#x648;&#x645;&#x627;&#x62A; &#x627;&#x644;&#x62A;&#x648;&#x627;&#x635;&#x644;">Contact Info</h4>
+                        <div class="footer-contact-list">
+                            <div class="footer-contact-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span data-en="Riyadh, Saudi Arabia" data-ar="&#x627;&#x644;&#x631;&#x64A;&#x627;&#x636;&#x60C; &#x627;&#x644;&#x633;&#x639;&#x648;&#x62F;&#x64A;&#x629;">Riyadh, Saudi Arabia</span>
+                           </div>
+                            <div class="footer-contact-item">
+                                <i class="fas fa-phone"></i>
+                                <a href="tel:+966500000000">+966 50 000 0000</a>
+                           </div>
+                            <div class="footer-contact-item">
+                                <i class="fas fa-envelope"></i>
+                                <a href="mailto:info@albatahan.com">info@albatahan.com</a>
+                           </div>
+                       </div>
+                   </div>
+               </div>
+           </div>
+            <div class="footer-bottom">
+                <div class="container">
+                    <p data-en="&copy; 2026 Al-Batahan Contracting. All Rights Reserved." data-ar="&copy; 2026 &#x645;&#x624;&#x633;&#x633;&#x629; &#x627;&#x644;&#x628;&#x637;&#x62D;&#x627;&#x646;. &#x62C;&#x645;&#x64A;&#x639; &#x627;&#x644;&#x62D;&#x642;&#x648;&#x642; &#x645;&#x62D;&#x641;&#x648;&#x638;&#x629;.">&copy; 2026 <span>Al-Batahan</span> Contracting. All Rights Reserved.</p>
+               </div>
+           </div>
+       </footer>
+        <button class="scroll-top">
+            <i class="fas fa-chevron-up"></i></button>
+        <script src="../js/main.js">
+       </script>
+        <script src="../js/switcher.js">
+       </script>
+        <script src="../js/animations.js">
+       </script>
+        <!-- LIGHTBOX -->
+        <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+            <button class="lb-btn" id="lbClose" aria-label="Close"><i class="fas fa-times"></i></button>
+            <button class="lb-btn" id="lbPrev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+            <button class="lb-btn" id="lbNext" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+            <div class="lb-img-wrap">
+                <div class="lb-visual proj-bg-1" id="lbVisual"></div>
+                <div class="lb-title" id="lbTitle"></div>
+                <div class="lb-cat" id="lbCat"></div>
+                <div class="lb-counter" id="lbCounter"></div>
+            </div>
+        </div>
+        <!-- WHATSAPP FLOAT -->
+        <a href="https://wa.me/966500000000" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+</body>
+</html>
 
-        function step(timestamp) {
-            if (!startTime) startTime = timestamp;
-            var progress = Math.min((timestamp - startTime) / duration, 1);
-            // Ease-out quad
-            var eased = 1 - (1 - progress) * (1 - progress);
-            el.textContent = Math.floor(eased * target);
-            if (progress < 1) {
-                requestAnimationFrame(step);
-            } else {
-                el.textContent = target;
-            }
-        }
-        requestAnimationFrame(step);
-    }
-
-    /* ---- Observe counter elements ---- */
-    var counters = document.querySelectorAll('.counter');
-    if (counters.length > 0 && 'IntersectionObserver' in window) {
-        var counterObserver = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting && !entry.target.dataset.animated) {
-                    entry.target.dataset.animated = 'true';
-                    var target = parseInt(entry.target.getAttribute('data-target'), 10);
-                    animateCounter(entry.target, target, 1600);
-                }
-            });
-        }, { threshold: 0.4 });
-
-        counters.forEach(function (c) { counterObserver.observe(c); });
-    } else {
-        // Fallback: show values immediately
-        counters.forEach(function (c) {
-            c.textContent = c.getAttribute('data-target');
-        });
-    }
-
-    /* ---- Fade-in on scroll ---- */
-    var fadeEls = document.querySelectorAll('.fade-in');
-    if (fadeEls.length > 0 && 'IntersectionObserver' in window) {
-        var fadeObserver = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    fadeObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.15 });
-
-        fadeEls.forEach(function (el) { fadeObserver.observe(el); });
-    } else {
-        fadeEls.forEach(function (el) { el.classList.add('visible'); });
-    }
-
-})();
-
-/* ---- FADE-UP SCROLL ANIMATION ---- */
-(function() {
-    var isMobile = window.innerWidth <= 768;
-
-    var fadeTargets = [
-        '.service-card','.project-card','.project-card-full',
-        '.why-card','.value-card','.client-logo',
-        '.service-detail-card','.contact-info-card',
-        '.ceo-card','.vm-card','.about-snapshot-content'
-    ].join(',');
-
-    var fadeEls = document.querySelectorAll(fadeTargets);
-
-    if (fadeEls.length > 0 && 'IntersectionObserver' in window) {
-        var fadeObs = new IntersectionObserver(function(entries) {
-            entries.forEach(function(entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    fadeObs.unobserve(entry.target);
-                }
-            });
-        }, {
-            threshold: isMobile ? 0.05 : 0.1,
-            rootMargin: '0px 0px -40px 0px'
-        });
-
-        function setupFade() {
-            fadeEls.forEach(function(el) {
-                el.classList.add('fade-up');
-                fadeObs.observe(el);
-            });
-        }
-
-        if ('requestIdleCallback' in window) {
-            requestIdleCallback(setupFade, { timeout: 1500 });
-        } else {
-            setTimeout(setupFade, 150);
-        }
-    }
-})();
