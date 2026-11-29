@@ -145,12 +145,14 @@ small { font-size: 13px; }
     position: fixed;
     top: 0; left: 0; right: 0;
     height: var(--nav-height);
-    background: var(--primary);
+    background: rgba(19,56,41,0.96);
     z-index: 1000;
     display: flex;
     align-items: center;
     box-shadow: 0 2px 20px rgba(0,0,0,0.2);
     transition: box-shadow 0.3s ease;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
 }
 /* Islamic Geometric (Gold) pattern overlay */
 .navbar::before {
