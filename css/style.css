@@ -151,8 +151,8 @@ small { font-size: 13px; }
     align-items: center;
     box-shadow: 0 2px 20px rgba(0,0,0,0.2);
     transition: box-shadow 0.3s ease;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+
+
 }
 /* Islamic Geometric (Gold) pattern overlay */
 .navbar::before {
@@ -1015,8 +1015,8 @@ small { font-size: 13px; }
 /* ---- GLASS NAVBAR ---- */
 .navbar.scrolled {
     background: rgba(19,56,41,0.96) !important;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+
+
     box-shadow: 0 4px 30px rgba(0,0,0,0.35) !important;
 }
 
