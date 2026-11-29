@@ -272,7 +272,7 @@ small { font-size: 13px; }
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 1.2rem;
+    gap: 0.8rem;
     transform: translateX(100%);
     transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
     padding: 1.5rem 2rem 1.8rem;
@@ -1489,7 +1489,7 @@ small { font-size: 13px; }
     background: transparent;
     border-bottom: 1px solid rgba(201,162,39,0.12);
     border-radius: 0;
-    padding: 0.3rem 0;
+    padding: 0.1rem 0;
     position: relative;
     z-index: 1;
 }
@@ -1519,4 +1519,8 @@ small { font-size: 13px; }
     text-transform: uppercase;
 }
 
+
+
+/* Hide divider on last mobile menu link (Contact) */
+.mobile-menu > a:last-of-type { border-bottom: none; }
 
