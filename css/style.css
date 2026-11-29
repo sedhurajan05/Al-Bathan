@@ -151,7 +151,7 @@ small { font-size: 13px; }
     align-items: center;
     box-shadow: 0 2px 20px rgba(0,0,0,0.2);
     transition: box-shadow 0.3s ease;
-    }
+}
 /* Islamic Geometric (Gold) pattern overlay */
 .navbar::before {
     content: '';
@@ -466,7 +466,7 @@ small { font-size: 13px; }
 .about-snapshot-content { display: flex; flex-direction: column; gap: 25px; }
 .about-snapshot-visual {
     width: 100%; height: 220px;
-    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    background: none;
     border-radius: var(--radius-lg);
     display: flex; align-items: center; justify-content: center;
     font-size: 70px; order: -1;
@@ -1142,11 +1142,6 @@ small { font-size: 13px; }
 /* ---- FOOTER GOLD BORDER TOP ---- */
 .footer { border-top: 2px solid var(--secondary); }
 
-/* ---- ABOUT SNAPSHOT ENHANCEMENT ---- */
-.about-snapshot-visual {
-    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 60%, var(--primary) 100%);
-    border: 2px solid rgba(201,162,39,0.25);
-}
 
 /* ---- PAGE HERO GOLD LINE ---- */
 .page-hero {
@@ -1366,7 +1361,6 @@ small { font-size: 13px; }
     display: block;
     object-fit: contain;
     max-width: 150px;
-    mix-blend-mode: multiply;
 }
 
 /* Footer logo image */
@@ -1385,7 +1379,6 @@ small { font-size: 13px; }
     height: auto;
     display: block;
     object-fit: contain;
-    mix-blend-mode: multiply;
     margin-bottom: 10px;
 }
 
@@ -1426,14 +1419,6 @@ small { font-size: 13px; }
     transform: translateY(-2px);
     box-shadow: 0 6px 24px rgba(0,0,0,0.6);
 }
-
-/* About snapshot â€” remove green background now that real photo is used */
-.about-snapshot-visual {
-    background: none;
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-}
-
 /* CEO photo â€” remove gold circle border */
 .ceo-photo {
     border: none;
@@ -1461,11 +1446,11 @@ small { font-size: 13px; }
     color: var(--secondary);
 }
 .stat-label {
-    font-size: 0.72rem !important;
-    letter-spacing: 2px !important;
-    text-transform: uppercase !important;
-    color: rgba(255,255,255,0.55) !important;
-    font-weight: 500 !important;
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    font-weight: 500;
     margin-top: 4px;
 }
 
