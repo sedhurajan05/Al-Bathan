@@ -1,5 +1,5 @@
 /* ==============================================
-   AL-BATAHAN — Core JavaScript
+   AL-BATAHAN â€” Core JavaScript
    Enhanced: Loader, Glass Navbar, Lightbox,
    Section Tags, Throttle, Scroll-to-Top, Filter,
    Form Validation
@@ -36,17 +36,17 @@
                 : (performance.navigation && performance.navigation.type === 1);
 
             if (isReload) {
-                // Refresh — show loader for 2 seconds
+                // Refresh â€” show loader for 2 seconds
                 window.addEventListener('load', function () { setTimeout(hideLoader, 300); });
                 setTimeout(hideLoader, 2000);
             } else {
-                // Navigation between pages — hide instantly
+                // Navigation between pages â€” hide instantly
                 loader.style.display = 'none';
             }
         }
 
         /* ==============================
-           NAVBAR — Hamburger
+           NAVBAR â€” Hamburger
            ============================== */
         var hamburger  = document.getElementById('hamburger');
         var mobileMenu = document.getElementById('mobileMenu');
@@ -56,13 +56,13 @@
             if (!hamburger || !mobileMenu) return;
             hamburger.classList.add('open');
             mobileMenu.classList.add('open');
-            document.body.style.overflow = 'hidden';
+            // dropdown — no body scroll lock needed
         }
         function closeMenu() {
             if (!hamburger || !mobileMenu) return;
             hamburger.classList.remove('open');
             mobileMenu.classList.remove('open');
-            document.body.style.overflow = '';
+            // dropdown — restore default
         }
         if (hamburger) hamburger.addEventListener('click', function() { mobileMenu && mobileMenu.classList.contains('open') ? closeMenu() : openMenu(); });
         if (mobileClose) mobileClose.addEventListener('click', closeMenu);
@@ -79,7 +79,7 @@
         });
 
         /* ==============================
-           NAVBAR — Glass on Scroll
+           NAVBAR â€” Glass on Scroll
            ============================== */
         var navbar = document.querySelector('.navbar');
         if (navbar) {
@@ -116,7 +116,7 @@
         }
 
         /* ==============================
-           SECTION TAGS — inject before h2.section-title
+           SECTION TAGS â€” inject before h2.section-title
            ============================== */
         var sectionTagMap = [
             // Home page
@@ -222,13 +222,13 @@
             lbIndex = idx;
             updateLightbox();
             lightbox.classList.add('active');
-            document.body.style.overflow = 'hidden';
+            // dropdown — no body scroll lock needed
         }
 
         function closeLightbox() {
             if (!lightbox) return;
             lightbox.classList.remove('active');
-            document.body.style.overflow = '';
+            // dropdown — restore default
         }
 
         function updateLightbox() {
@@ -332,9 +332,9 @@
                 if (submitBtn) { submitBtn.disabled = true; submitBtn.style.opacity = '0.7'; }
 
                 var data = new FormData(contactForm);
-                // Web3Forms access key — replace YOUR_ACCESS_KEY with key from web3forms.com (free)
+                // Web3Forms access key â€” replace YOUR_ACCESS_KEY with key from web3forms.com (free)
                 data.append('access_key', 'YOUR_ACCESS_KEY');
-                data.append('subject', 'New Enquiry — Al-Batahan Website');
+                data.append('subject', 'New Enquiry â€” Al-Batahan Website');
                 data.append('from_name', 'Al-Batahan Website');
 
                 fetch('https://api.web3forms.com/submit', { method: 'POST', body: data })
