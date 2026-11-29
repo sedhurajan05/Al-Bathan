@@ -1,5 +1,5 @@
 /* ==============================================
-   AL-BATAHAN — RTL / Arabic Layout Overrides
+   AL-BATAHAN â€” RTL / Arabic Layout Overrides
    Applied when dir="rtl" is on <html>
    ============================================== */
 
@@ -28,7 +28,7 @@
     flex-direction: row-reverse;
 }
 [dir="rtl"] .footer-links a::before {
-    content: '‹';
+    content: '\2039';
 }
 [dir="rtl"] .footer-links a:hover {
     padding-left: 0;
@@ -201,3 +201,4 @@
     direction: rtl;
     text-align: center;
 }
+
