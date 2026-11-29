@@ -277,6 +277,7 @@ small { font-size: 13px; }
     transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
     padding: 1.5rem 2rem 1.8rem;
     border-bottom: 2px solid rgba(201,162,39,0.25);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
 }
 .mobile-menu.open { transform: translateX(0); }
 .mobile-menu a {
@@ -1497,7 +1498,7 @@ small { font-size: 13px; }
 .mobile-menu a.active {
     color: var(--secondary);
     background: transparent;
-    border-bottom: 1px solid rgba(201,162,39,0.25);
+    border-bottom: none;
 }
 .mobile-menu a.active::before {
     content: '';
