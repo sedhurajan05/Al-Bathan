@@ -294,16 +294,7 @@ small { font-size: 13px; }
 .mobile-menu a:hover, .mobile-menu a.active { color: var(--secondary); background: rgba(255,255,255,0.05); }
 .mobile-menu .menu-cta { margin-top: 25px; width: 100%; text-align: center; }
 .mobile-menu .menu-cta .btn { width: 100%; max-width: 280px; }
-.mobile-close {
-    position: absolute; top: 15px; right: 15px;
-    color: var(--white); font-size: 20px;
-    padding: 10px; cursor: pointer;
-    background: rgba(255,255,255,0.1); border: none;
-    min-height: 48px; min-width: 48px;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    transition: var(--transition);
-}
+.mobile-close { display: none; }
 .mobile-close:hover { background: var(--secondary); }
 
 /* ==============================
@@ -1461,9 +1452,9 @@ small { font-size: 13px; }
    MOBILE MENU — PREMIUM UPGRADE
    ============================== */
 
-/* Background: deeper dark with subtle pattern */
+/* Background: original primary-dark */
 .mobile-menu {
-    background: linear-gradient(160deg, #0d2a1f 0%, #0a1f17 60%, #071510 100%);
+    background: var(--primary-dark);
 }
 
 /* Islamic pattern on mobile menu background */
@@ -1513,11 +1504,7 @@ small { font-size: 13px; }
 }
 
 /* Close button — premium */
-.mobile-close {
-    background: rgba(201,162,39,0.1);
-    border: 1px solid rgba(201,162,39,0.25);
-    color: var(--secondary);
-}
+.mobile-close { display: none; }
 .mobile-close:hover {
     background: var(--secondary);
     color: var(--primary-dark);
@@ -1530,3 +1517,4 @@ small { font-size: 13px; }
     font-size: 15px;
     text-transform: uppercase;
 }
+
