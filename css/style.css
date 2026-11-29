@@ -407,13 +407,14 @@ small { font-size: 13px; }
 .slide-tag {
     display: inline-block;
     background: transparent;
-    color: var(--secondary);
-    border: 2px solid var(--secondary);
+    color: #F5E6C8;
+    border: 2px solid rgba(245,230,200,0.6);
     font-size: 11px; font-weight: 700;
     letter-spacing: 2px; text-transform: uppercase;
     padding: 7px 20px; border-radius: 20px;
     margin-bottom: 18px;
-    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    text-shadow: 0 2px 12px rgba(0,0,0,0.7), 0 4px 32px rgba(0,0,0,0.5);
+
 }
 .slide-content h1 {
     color: #F5E6C8;
@@ -1409,16 +1410,16 @@ small { font-size: 13px; }
 /* Hero CTA button â€” gold ghost bold */
 .slide-content .btn-primary {
     background: rgba(0,0,0,0.35);
-    color: var(--secondary);
-    border: 2px solid var(--secondary);
-    text-shadow: 0 1px 6px rgba(0,0,0,0.9);
+    color: #F5E6C8;
+    border: 2px solid rgba(245,230,200,0.6);
+    text-shadow: 0 2px 12px rgba(0,0,0,0.7), 0 4px 32px rgba(0,0,0,0.5);
     box-shadow: 0 4px 20px rgba(0,0,0,0.5);
     font-weight: 700;
 }
 .slide-content .btn-primary:hover {
-    background: rgba(201,162,39,0.20);
-    border-color: var(--secondary);
-    color: var(--secondary);
+    background: rgba(245,230,200,0.15);
+    border-color: rgba(245,230,200,0.6);
+    color: #F5E6C8;
     transform: translateY(-2px);
     box-shadow: 0 6px 24px rgba(0,0,0,0.6);
 }
