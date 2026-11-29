@@ -135,3 +135,11 @@
     .footer-logo-img { height: 58px; max-width: 210px; }
     .loader-logo-img { width: 240px; }
 }
+
+/* Stats section — cross (+) divider on mobile */
+@media (max-width: 767px) {
+    .stats-grid {
+        background: rgba(201,162,39,0.25);
+        gap: 1px;
+    }
+}
