@@ -9,7 +9,7 @@
 
 /* ---- Navbar ---- */
 [dir="rtl"] .mobile-menu {
-    transform: translateX(-100%);
+    transform: translateX(100%);
 }
 [dir="rtl"] .mobile-menu.open {
     transform: translateX(0);
