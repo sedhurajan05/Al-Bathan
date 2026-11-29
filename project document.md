@@ -19,7 +19,7 @@
 
 | Field | Details |
 |---|---|
-| **Domain** | albathanksa.com |
+| **Domain** | albatahan.com |
 | **Registrar** | Cloudflare Registrar |
 | **Cost** | ~$11.17 / year |
 | **Registration Date** | 18 November 2026 |
@@ -56,9 +56,9 @@
 
 | Email Address | Purpose |
 |---|---|
-| sales@albathanksa.com | Sales enquiries |
-| info@albathanksa.com | General information |
-| projects@albathanksa.com | Project-related communication |
+| sales@albatahan.com | Sales enquiries |
+| info@albatahan.com | General information |
+| projects@albatahan.com | Project-related communication |
 
 #### Zoho Free Plan Limitations
 
@@ -93,7 +93,7 @@
 | **Reference Site** | https://www.fmco.sa/ |
 | **Hosting** | Cloudflare Pages (free) |
 | **Deployment** | Via GitHub repository |
-| **Live URL** | https://albathanksa.com |
+| **Live URL** | https://albatahan.com |
 
 ### 3.2 Color Palette
 
@@ -144,7 +144,7 @@
 ## 5. Project Folder Structure
 
 ```
-albathanksa.com/
+albatahan.com/
 │
 ├── index.html                  ← Home page
 ├── about/
@@ -173,7 +173,7 @@ albathanksa.com/
      └── icons/                 ← Icon assets
 ```
 
-> **Note:** Folder-based URL structure so pages load as `albathanksa.com/about/` instead of `albathanksa.com/about.html` — cleaner, more professional, better SEO.
+> **Note:** Folder-based URL structure so pages load as `albatahan.com/about/` instead of `albatahan.com/about.html` — cleaner, more professional, better SEO.
 
 ---
 
@@ -238,7 +238,7 @@ Each service card includes: icon, EN + AR title, description, 4 bullet points, "
 |---|---|
 | Address card | Riyadh, Kingdom of Saudi Arabia |
 | Phone card | +966 50 000 0000 (placeholder) |
-| Email card | info@albathanksa.com + projects@albathanksa.com |
+| Email card | info@albatahan.com + projects@albatahan.com |
 | Contact form | Full Name, Email, Phone, Subject, Message — with JS validation |
 | Success message | Bilingual (EN + AR) confirmation on submit |
 | Google Map | Riyadh, Saudi Arabia embed |
@@ -345,23 +345,23 @@ git push -u origin main
 
 ### Step 3: Connect Custom Domain
 
-1. Pages project → **Custom Domains** → Add `albathanksa.com`
+1. Pages project → **Custom Domains** → Add `albatahan.com`
 2. DNS records auto-added (domain is on same Cloudflare account) ✅
 3. SSL certificate auto-provisioned ✅
-4. Test: `https://albathanksa.com`
+4. Test: `https://albatahan.com`
 
 ### Full Architecture
 
 ```
-albathanksa.com  (Cloudflare Registrar)
+albatahan.com  (Cloudflare Registrar)
        │
        ├── Website → Cloudflare Pages (free hosting)
        │              └── GitHub repository (source code)
        │
        └── Email → Zoho Mail (free)
-                   ├── sales@albathanksa.com
-                   ├── info@albathanksa.com
-                   └── projects@albathanksa.com
+                   ├── sales@albatahan.com
+                   ├── info@albatahan.com
+                   └── projects@albatahan.com
 ```
 
 ---
@@ -370,7 +370,7 @@ albathanksa.com  (Cloudflare Registrar)
 
 | Item | Cost | Frequency |
 |---|---|---|
-| Domain (albathanksa.com) | $11.17 | Per year |
+| Domain (albatahan.com) | $11.17 | Per year |
 | Cloudflare Pages hosting | $0 | Free forever |
 | SSL Certificate | $0 | Free (auto) |
 | Zoho Mail (3 accounts) | $0 | Free forever |
@@ -410,7 +410,7 @@ albathanksa.com  (Cloudflare Registrar)
 - [ ] Add real client logos
 - [ ] Set up GitHub repository
 - [ ] Deploy to Cloudflare Pages
-- [ ] Connect albathanksa.com domain
+- [ ] Connect albatahan.com domain
 - [ ] Test on client's real mobile device
 - [ ] Final client review and approval
 
