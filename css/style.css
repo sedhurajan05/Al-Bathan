@@ -1500,15 +1500,7 @@ small { font-size: 13px; }
     background: transparent;
     border-bottom: none;
 }
-.mobile-menu a.active::before {
-    content: '';
-    position: absolute;
-    left: 0; top: 50%;
-    transform: translateY(-50%);
-    width: 3px; height: 24px;
-    background: var(--secondary);
-    border-radius: 2px;
-}
+.mobile-menu a.active::before { display: none; }
 /* Close button — premium */
 .mobile-close { display: none; }
 
