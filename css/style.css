@@ -272,7 +272,7 @@ small { font-size: 13px; }
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 4px;
+    gap: 2px;
     transform: translateX(100%);
     transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
     padding: 80px 30px 40px;
@@ -1487,7 +1487,7 @@ small { font-size: 13px; }
     background: transparent;
     border-bottom: 1px solid rgba(201,162,39,0.12);
     border-radius: 0;
-    padding: 8px 20px;
+    padding: 7px 20px 4px;
     position: relative;
     z-index: 1;
 }
