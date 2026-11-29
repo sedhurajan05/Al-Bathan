@@ -136,10 +136,13 @@
     .loader-logo-img { width: 240px; }
 }
 
-/* Stats section — cross (+) divider on mobile */
+
+
+/* Stats section — cross (+) divider on mobile using borders */
 @media (max-width: 767px) {
-    .stats-grid {
-        background: rgba(201,162,39,0.25);
-        gap: 1px;
-    }
+    .stats-grid { gap: 0; }
+    .stat-item { border: none; }
+    .stat-item:nth-child(1) { border-right: 1px solid rgba(201,162,39,0.35); border-bottom: 1px solid rgba(201,162,39,0.35); }
+    .stat-item:nth-child(2) { border-bottom: 1px solid rgba(201,162,39,0.35); }
+    .stat-item:nth-child(3) { border-right: 1px solid rgba(201,162,39,0.35); }
 }
